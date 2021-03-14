@@ -1,12 +1,5 @@
-![Connections](./docs/conn.png)
-
-## API Documentation
-
-[Please use this link](https://documenter.getpostman.com/view/7043186/Tz5qaxaN)
-
-## Contibution Guide
-
-The template has been taken from Sunbird's program service and extended for our purposed for creating APIs.
+### Connection diagram
+![Connections](https://github.com/Samagra-Development/comms-manager/blob/1ad0c1c8ac9eff6921d3e04d3fb50438dd9f981b/docs/conn.png)
 
 ### Step 1: Create a .env file will the following credentials.
 
@@ -30,37 +23,15 @@ KAFKA_PASS=cttsamagra
 KAFKA_PORT=9092
 ```
 
-### Step 2: Setting up the Pipeline using Lenses dev env
+### Step 2: Setting up the server
 
-The key can be obtained easily form [here](https://lenses.io/lenses-download/)
+`docker-compose up -d` should setup the development environment for comms-manager.
+It will show Kafka connections error. Ignore them right now. We will set them up in the next step.
 
-```yml
-version: "3"
+### Step 3: Setting up Comms Core
 
-services:
-  lenses:
-    container_name: lenses
-    image: lensesio/box
-    environment:
-      ADV_HOST: "127.0.0.1"
-      EULA: "https://dl.lenses.io/d/?id=xxxxx-xxxxxxx"
-      USER: user
-      PASSWORD: password
-      SAMPLEDATA: 0
-      RUNTESTS: 0
-      DEBUG: 1
-    volumes:
-      - kafka-data:/data/storage
-    ports:
-      - "3030:3030"
-      - "9092:9092"
-      - "8081:8081"
+Getting the docker-compose file
+`wget https://raw.githubusercontent.com/samagra-comms/deploy/master/docker-compose.yml?token=ABYSAOCWHQQHSEMGGYRIXSDAJ2MBU`
 
-volumes:
-  license.json:
-```
-
-### Step 3: Setting up the server
-
-`docker-compose up -d` should setup the development environment
-
+`docker-compose up -d`
+It will setup the comms core components and databases.
