@@ -35,3 +35,8 @@ Getting the docker-compose file
 
 `docker-compose up -d`
 It will setup the comms core components and databases.
+
+### Step 4: Creating a Sample Conversation.
+Since this would require to call APIs on the local server, it would be easier through the [postman collection](https://www.getpostman.com/collections/437e7d1fc9f04ea2ce3e). 
+
+- A) 
