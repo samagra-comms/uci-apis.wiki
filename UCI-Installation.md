@@ -1,5 +1,5 @@
 ### Connection diagram
-![Connections](https://github.com/Samagra-Development/comms-manager/blob/1ad0c1c8ac9eff6921d3e04d3fb50438dd9f981b/docs/conn.png)
+![Connections](https://github.com/Samagra-Development/comms-manager/blob/master/docs/conn.png)
 
 ### Step 1: Create a .env file will the following credentials.
 
