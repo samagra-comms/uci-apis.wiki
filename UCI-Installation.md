@@ -92,9 +92,8 @@ For Whatsapp, the above details are provided by the service provider during regi
      This is the last part of setting up a bot. A Bot comprises a `startingMessage`, `name` to identify it, `userSegment` to target or limit a bot to and an array of CLs.
 
 #### Step 5:
-Everything is setup except for the incoming webhook link [part of the adapter] that let's the server know in case of an incoming mesasges. Currently, since there is just one upstream that we can configure on the provider's end, we [duplicate the requests](https://nginx.org/en/docs/http/ngx_http_mirror_module.html) to multiple backends and has to be done manually. So please raise a request by sending an email to chakshu@samagragovernance.in.
+Everything is setup except for the incoming webhook link [part of the adapter] that lets the server know in case of incoming messages. Currently, since there is just one upstream that we can configure on the provider's end, we [duplicate the requests](https://nginx.org/en/docs/http/ngx_http_mirror_module.html) to multiple backends and has to be done manually. So please raise a request by sending an email to chakshu@samagragovernance.in.
 
 Initial Setup with Gupshup/Netcore
 
-Adapter (sends bot response) => Gupshup => Whatsapp => [Delivery status/Response] => Webhook configured by Gupshup (provided by us) => Adapter
-
+Adapter (sends bot response) => Gupshup => Whatsapp => [Delivery status/Response] => Webhook => Adapter
