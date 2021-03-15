@@ -45,4 +45,51 @@ Since this would require to call APIs on the local server, it would be easier th
      Use the APIs in the Postman collection to create two transformers, a generic `rest-service` one and an `ODK` one.
 
 - B) *Adding a UserSegment*
-     Use the APIs to setup a user segment. It could either by `gql` or a `rest-service` but the response should be JSON with the following format. For now, we can keep the setting same 
+     Use the APIs to setup a user segment. It could either by `gql` or a `rest-service` but the response should be JSON with the following format - 
+
+```json
+//For all users
+{
+   "data":{
+      "users":[
+         {
+            "mobilePhone":"xxxxxxxxxx"
+         }
+      ]
+   }
+}
+```
+
+**Note** The key mobilePhone is mandatory. All other keys can be moved 
+For now, we can keep setup the user segment similar to the one that is provided in the API Sample request.
+
+- C) *Adding an Adapter*
+     Adapters follow the following structure
+```json
+{
+    "data": {
+        "channel": "WhatsApp",
+        "provider": "gupshup",
+        "config": {
+            "phone": "9876543210",
+            "HSM_ID": "2000193031",
+            "2WAY": "2000193033",
+            "credentials": {
+            "vault": "samagra",
+            "variable": "gupshupSamagraProd"
+        },
+        },
+        
+    }
+}
+```
+For Whatsapp, the above details are provided by the service provider during registration. For now we can use Samagra's config for the same.
+
+- D) *Adding a Conversation Logic*
+     For this exercise let's start with a simple conversation logic-based out of an ODK form. You will need to upload the form to the ODK server and add the formID here. The ODK transformer added in `A` will be used to fetch the ODK form so make sure you do the same. We have uploaded some sample forms to the Samagra ODK so let's pick one for this exercise => `ss_form_mpc`. Note the form link config is overridden if you provide the formID. Each CL (Conversation Logic) has an adapter setting. Since we are targeting users on whatsapp, we link it with the same adapter by adding the adapterID to it.
+
+- E) *Adding a Bot*
+     This is the last part of setting up a bot. A Bot comprises a `startingMessage`, `name` to identify it, `userSegment` to target or limit a bot to and an array of CLs.
+
+#### Step 5:
+Everything is setup except for the incoming webhook link [part of the adapter] that let's the server know in case of an incoming mesasges. Currently, since there is just one upstream that we can configure on the provider's end, we [duplicate the requests](https://medium.com/@tk512/nginx-request-auditing-f20e57bef7cd) to multiple backends and has to be done manually. So please raise a request by sending an email to chakshu@samagragovenrnance.in.
