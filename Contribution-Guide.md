@@ -17,8 +17,8 @@ Model Initialization: ✅
 ========--=-=-=-=-=-
 ```
 
-### Attaching a debugger
-If you are using VS code, check your config for debugger to [Auto Attach: Always](https://code.visualstudio.com/docs/nodejs/nodejs-debugging) and it should be picked up automatically when using VS code terminal. It should show the following output
+### Attaching a debugger (Optional)
+If you are using VS code, set your config for the debugger to [Auto Attach: Always](https://code.visualstudio.com/docs/nodejs/nodejs-debugging) and it should be picked up automatically when using VS code terminal. It should show the following output
 ```sh
 Debugger listening on ws://127.0.0.1:55844/35ea8d64-fd7e-43ce-94c2-e80a252e4f77
 For help, see: https://nodejs.org/en/docs/inspector
